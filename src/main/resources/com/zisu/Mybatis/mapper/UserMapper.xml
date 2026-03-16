@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd"[
+        <!ENTITY TABLE "t_user">
+        ]>
+
+<mapper namespace="com.zisu.Mybatis.mapper.UserMapper">
+
+    <!-- 查询 -->
+    <select id="getUserByUserid" resultType="user">
+        SELECT * FROM &TABLE; WHERE userid = ${userid}
+    </select>
+
+    <select id="getUser" resultType="user">
+        SELECT * FROM &TABLE; WHERE id = 18
+    </select>
+
+    <!-- 插入 -->
+    <insert id="insertUser">
+        insert into &TABLE; (userid,username) values (#{userid}, #{username})
+    </insert>
+
+    <!-- 更新 -->
+    <update id="updateUser">
+        update &TABLE; set username= #{username} where userid=#{userid};
+    </update>
+
+    <!-- 删除 -->
+    <delete id="delUserByid">
+        delete from &TABLE; where userid=#{userid}
+    </delete>
+
+    <!-- public Integer delUserByids(String ids); -->
+    <delete id="delUserByids">
+        delete from t_stu where stuid in (${ids})
+    </delete>
+</mapper>
