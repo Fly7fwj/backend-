@@ -33,6 +33,14 @@
 
     <!-- public Integer delUserByids(String ids); -->
     <delete id="delUserByids">
-        delete from t_stu where stuid in (${ids})
+        delete from &TABLE; where id in (${ids})
+    </delete>
+
+    <delete id="DdelUserByids">
+        delete from &TABLE; where id in (
+           <foreach item = "id" index = "index" separator="," collection="ids">
+                #{id}
+           </foreach>
+        )
     </delete>
 </mapper>

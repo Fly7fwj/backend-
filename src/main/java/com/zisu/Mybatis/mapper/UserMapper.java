@@ -13,6 +13,8 @@ public interface UserMapper {
 
     public Integer delUserByids(String ids);
 
+    public Integer DdelUserByids(@Param("ids")String[] ids);
+
     public User getUserByName(String username);
     public User getUserByIdandName(String userid, String username);
     public User getUserBymap(Map<String, Object> map);
